@@ -1,34 +1,34 @@
 # Valyuta Pipeline 🇺🇿
 
-NBU (O'zbekiston Markaziy Banki) dan USD kursini avtomatik yig'ib, 
-tahlil qiladigan va dashboard ko'rsatadigan data pipeline.
+An automated data pipeline that collects USD exchange rates 
+from NBU (Central Bank of Uzbekistan), transforms and visualizes the data.
 
-## Arxitektura
+## Architecture
 
-## Ishlatilgan toollar
+## Tech Stack
 
-- **Python** — ma'lumot yig'ish
-- **PostgreSQL** — saqlash
-- **Apache Airflow** — har kuni avtomatik ishlatish
-- **dbt** — transformatsiya va test
+- **Python** — data collection
+- **PostgreSQL** — storage
+- **Apache Airflow** — daily scheduling
+- **dbt** — transformation & testing
 - **Metabase** — dashboard
 - **Docker** — containerization
 
-## Qanday ishlaydi
+## How it works
 
-1. Airflow har kuni NBU API dan USD kursini oladi
-2. PostgreSQL ga saqlaydi
-3. dbt haftalik o'rtacha, eng yuqori, eng past kursni hisoblaydi
-4. Metabase dashboard da ko'rsatadi
+1. Airflow triggers daily to fetch USD rate from NBU API
+2. Saves raw data to PostgreSQL
+3. dbt calculates weekly average, highest and lowest rates
+4. Metabase displays results on a dashboard
 
-## Ishga tushirish
+## Getting Started
 
 ```bash
-# Airflow
+# Start Airflow
 cd airflow
 docker-compose up -d
 
-# dbt
+# Run dbt
 cd valyuta_project
 dbt run
 dbt test
