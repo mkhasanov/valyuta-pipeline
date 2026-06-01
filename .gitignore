@@ -1,0 +1,7 @@
+.venv/
+logs/
+target/
+data.csv
+kurs.csv
+*.pyc
+__pycache__/

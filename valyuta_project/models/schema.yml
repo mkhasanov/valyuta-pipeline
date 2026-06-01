@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: kurs_tahlil
+    columns:
+      - name: sana
+        tests:
+          - not_null
+      - name: kurs
+        tests:
+          - not_null
